@@ -9,6 +9,13 @@ lerna-debug.log*
 
 node_modules
 .DS_Store
+
+# File di ambiente: contengono segreti, non vanno mai committati
+.env
+.env.*
+!.env.example
+# .env.production resta tracciato: contiene solo un URL pubblico, nessun segreto
+!.env.production
 dist
 dist-ssr
 coverage

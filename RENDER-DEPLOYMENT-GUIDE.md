@@ -60,16 +60,26 @@ Scroll fino alla sezione **"Environment Variables"**
 
 Click **"Add Environment Variable"** e aggiungi queste variabili una per una:
 
+> ⚠️ **Non scrivere mai i valori reali in questo file né in altri file del repository** (il repo è pubblico).
+> I valori veri vanno inseriti solo nella dashboard di Render e nel tuo `server/.env` locale, che non è tracciato da git.
+
 #### Variable 1:
 ```
 Key: MONGODB_URI
-Value: mongodb+srv://talonioculistica:LOTRtesA32T@corneawebauth.bjmcj.mongodb.net/corneawebacademy?retryWrites=true&w=majority
+Value: mongodb+srv://<DB_USER>:<DB_PASSWORD>@<CLUSTER_HOST>/corneawebacademy?retryWrites=true&w=majority
 ```
+
+Copia la stringa da MongoDB Atlas → **Connect → Drivers** e inserisci utente e password del database.
 
 #### Variable 2:
 ```
 Key: JWT_SECRET
-Value: cwa-jwt-secret-2024-secure-key
+Value: <stringa casuale lunga, generata da te>
+```
+
+Genera il valore con:
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
 #### Variable 3:
@@ -164,8 +174,10 @@ Value: https://cornea-api.onrender.com/api
 #### Variable 2:
 ```
 Key: VITE_YOUTUBE_API_KEY
-Value: AIzaSyB59PNI8KsPzij3-W3-DiEVWzLBrtExHwI
+Value: <YOUTUBE_API_KEY>
 ```
+
+Crea la chiave in Google Cloud Console → **APIs & Services → Credentials** e limitala ai referrer del sito e alla sola YouTube Data API v3 (le variabili `VITE_` finiscono nel bundle pubblico).
 
 #### Variable 3:
 ```
